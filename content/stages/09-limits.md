@@ -13,6 +13,15 @@ Independent evaluations of synthetic respondents converge on one finding:
   where high-stakes decisions live.
 - Fully synthetic focus groups break on **lived experience and emotional
   nuance**: the inputs that cannot be rephrased from text.
+- Elicitation method dominates model choice. In [Semantic Similarity
+  Rating](https://arxiv.org/abs/2510.08338) (PyMC Labs and Colgate-Palmolive;
+  57 real concept surveys, 9,300 human responses), free-text answers mapped
+  to Likert anchors reached 90% of human test-retest reliability, while
+  asking the same models for a direct 1-5 rating collapsed onto the scale
+  midpoint (0.26 distributional similarity). Stripping demographics made the
+  distribution look *better* (0.91) while concept-ranking attainment fell
+  from about 92% to 50% of the reliability ceiling — a panel can look
+  calibrated and still crown the wrong concept.
 
 A simulated population that gets the mean right and the tails wrong is not
 a cheaper focus group; it is a different instrument that happens to share a
@@ -36,6 +45,21 @@ situation:
 The implication is uncomfortable but useful: validation must target the
 behavior and context being simulated, not merely the persona inputs or an
 aggregate score on a different task.
+
+## Fidelity has levels
+
+A [December 2026 replication
+study](https://arxiv.org/abs/2612.06451) ran a smart-home privacy experiment
+on 130 participant-matched LLM agents across five models and three
+persona-grounding strategies, grading each of the fifteen configurations on
+three levels: response distributions, experimental effects, and structural
+relationships among constructs. Configurations that matched population
+distributions still failed individual responses and blocking decisions; some
+reproduced the direction of human effects while distorting their magnitude;
+and only six configurations produced a valid structural equation model at
+all. The authors' conclusion is the operating rule for this whole page:
+evaluate a synthetic audience against the specific empirical claim it is
+meant to inform, never as a general human substitute.
 
 ## A verifier can be right about the wrong thing
 

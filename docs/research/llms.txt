@@ -1,0 +1,32 @@
+# Simulacra — The Synthetic Simulation Stack
+
+> Research tracker and open-source Rust playground for synthetic human simulation:
+> replacing each human role in the AI training loop — judge, data labeler, teacher,
+> curriculum designer, researcher, environment builder, and research subject —
+> with a model. Simulation that is roughly 10% worse than the human original but
+> 100x cheaper and 10,000x faster.
+
+## Pages
+
+- [The Synthetic Simulation Stack](/): Human simulation, stage by stage. If you squint, what we used to call "synthetic data", "synthetic rubrics", "AI researcher", and "end-to-end RL environments" is one trend: increasingly ambitious
+- [Agents & API: MCP and A2A Endpoints](/agents.html): Simulacra is not just a website: the same small Rust server that serves this tracker exposes every playground experiment to other machines — as an MCP tool server, as an A2A agent, and as plain JSON.
+- [Stage 1 — The Reward Signal (2022)](/01-reward.html): The first thing to go synthetic was, counterintuitively, the judge.
+- [Stage 2 — The Training Data (2023)](/02-data.html): Next, the corpus — the thing that was supposed to be the irreducibly human input — became substantially model-written.
+- [Stage 3 — The Teacher (2023)](/03-teacher.html): Weeks after ChatGPT's API opened, imitation learning industrialized — the teacher is a model.
+- [Stage 4 — The Curriculum (2024)](/04-curriculum.html): Stages 1–3 made the inputs synthetic; stage 4 is where the loop starts closing on itself — the model begins deciding what to learn next.
+- [Stage 5 — The Researcher (2026)](/05-researcher.html): The assistance era (Copilot, then SWE-agents) kept a human choosing the experiments. The discovery era did not.
+- [Stage 6 — The Environment (2026)](/06-environment.html): RL's scaling bottleneck moved from the model to the environment: you need thousands of executable, verifiable, professionally realistic task worlds, and humans can't hand-build them fast enough.
+- [Stage 7 — The Human Subject (2025)](/07-subject.html): If models can be the judge, teacher, and environment, the remaining human role in the loop is subject — the source of preferences, behavior, and demand. That's the layer Simile is replacing.
+- [Stage 8 — The Physical World (2026, in progress)](/08-physical.html): The last row of the grid never quite turns red — and that's the point.
+- [Where Simulation Breaks (2026)](/09-limits.html): Every stage of this grid has a matching 2026 correction paper. The skeptical literature is itself a trend worth tracking: it maps exactly the residue Stage 8 predicts — the part of "human" that
+- [From Papers to Procurement (September 2026)](/10-market.html): The most important mid-2026 development is not a model — it is who is buying. Simulation left the arXiv and entered budgets, labs, and grand-challenge funding.
+
+## Machine-readable endpoints (public, unauthenticated, seeded/reproducible)
+
+- MCP tool server: `POST /mcp` (JSON-RPC 2.0, stateless streamable HTTP).
+  Tools: run_town, run_variance, run_coevolution, run_gossip (optional `seed`),
+  list_stages, get_stage.
+- A2A agent card: `/.well-known/agent.json` (also `/a2a/agent.json`);
+  endpoint `POST /a2a/` (`message/send`, `tasks/get`).
+- JSON API: `/api/town|variance|coevolution|gossip?seed=N`.
+- Playground UI: https://simulation.lucanian.app/app/

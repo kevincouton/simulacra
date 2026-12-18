@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Synthetic Simulation Stack — Simulacra</title>
+<meta name="description" content="Human simulation, stage by stage. If you squint, what we used to call &quot;synthetic data&quot;, &quot;synthetic rubrics&quot;, &quot;AI researcher&quot;, and &quot;end-to-end RL environments&quot; is one trend: increasingly ambitious">
+<link rel="canonical" href="./">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simulacra">
+<meta property="og:title" content="The Synthetic Simulation Stack — Simulacra">
+<meta property="og:description" content="Human simulation, stage by stage. If you squint, what we used to call &quot;synthetic data&quot;, &quot;synthetic rubrics&quot;, &quot;AI researcher&quot;, and &quot;end-to-end RL environments&quot; is one trend: increasingly ambitious">
+<meta property="og:url" content="/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The Synthetic Simulation Stack — Simulacra">
+<meta name="twitter:description" content="Human simulation, stage by stage. If you squint, what we used to call &quot;synthetic data&quot;, &quot;synthetic rubrics&quot;, &quot;AI researcher&quot;, and &quot;end-to-end RL environments&quot; is one trend: increasingly ambitious">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Simulacra","url":"/","description":"Human simulation, stage by stage. If you squint, what we used to call &quot;synthetic data&quot;, &quot;synthetic rubrics&quot;, &quot;AI researcher&quot;, and &quot;end-to-end RL environments&quot; is one trend: increasingly ambitious","inLanguage":"en"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is synthetic human simulation?","acceptedAnswer":{"@type":"Answer","text":"The trend of replacing each human role in the AI training loop — judge, data labeler, teacher, curriculum designer, researcher, environment builder, and research subject — with a model. Synthetic data, synthetic rubrics, AI researchers, and end-to-end RL environments are all instances of the same idea: simulation that is roughly 10% worse than the human original but 100x cheaper and 10,000x faster."}},{"@type":"Question","name":"What are the stages of the synthetic simulation stack?","acceptedAnswer":{"@type":"Answer","text":"Eight stages, in the order they were automated: (1) the reward signal — RLHF reward models and LLM judges; (2) the training data — Phi-style synthetic corpora; (3) the teacher — model distillation; (4) the curriculum — self-instructing models; (5) the researcher — autonomous experiment loops like Karpathy's autoresearch; (6) the environment — synthesized RL worlds with synthesized verifiers; (7) the human subject — digital twins of real people for surveys and A/B tests; (8) the physical world — the one layer that resists full synthesis."}},{"@type":"Question","name":"Where does synthetic simulation break?","acceptedAnswer":{"@type":"Answer","text":"Independent evaluations converge on one finding: simulated populations track average responses well but fail on variance, price sensitivity, and distribution tails, and they break on lived experience and emotional nuance. Simulation quality is a measured quantity — like the synthesized verifiers it depends on, a simulator must be stress-tested against ground truth before anyone acts on its output."}},{"@type":"Question","name":"What is Simulacra?","acceptedAnswer":{"@type":"Answer","text":"Simulacra is an open-source Rust workspace that prototypes the pipeline: seeded environment synthesis, constraint-based binary verifier synthesis with oracle/no-op/unsolved stress tests, heuristic agent personas behind an LLM provider trait, a Synthesizer/Solver co-evolution loop, a gossip-based social layer, and distributional-fidelity experiments that check simulated populations against theory."}},{"@type":"Question","name":"Does Simulacra expose machine-readable endpoints?","acceptedAnswer":{"@type":"Answer","text":"Yes. The same Rust server exposes the experiments as an MCP tool server at /mcp (tools: run_town, run_variance, run_coevolution, run_gossip, list_stages, get_stage), as an A2A agent whose card lives at /.well-known/agent.json with the JSON-RPC endpoint at /a2a/, and as plain JSON under /api/. All endpoints are public, unauthenticated, and seeded, so every result is reproducible. See the Agents &amp; API page."}}]},{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Agents &amp; API: MCP and A2A Endpoints","url":"/agents.html"},{"@type":"ListItem","position":2,"name":"Stage 1 — The Reward Signal (2022)","url":"/01-reward.html"},{"@type":"ListItem","position":3,"name":"Stage 2 — The Training Data (2023)","url":"/02-data.html"},{"@type":"ListItem","position":4,"name":"Stage 3 — The Teacher (2023)","url":"/03-teacher.html"},{"@type":"ListItem","position":5,"name":"Stage 4 — The Curriculum (2024)","url":"/04-curriculum.html"},{"@type":"ListItem","position":6,"name":"Stage 5 — The Researcher (2026)","url":"/05-researcher.html"},{"@type":"ListItem","position":7,"name":"Stage 6 — The Environment (2026)","url":"/06-environment.html"},{"@type":"ListItem","position":8,"name":"Stage 7 — The Human Subject (2025)","url":"/07-subject.html"},{"@type":"ListItem","position":9,"name":"Stage 8 — The Physical World (2026, in progress)","url":"/08-physical.html"},{"@type":"ListItem","position":10,"name":"Where Simulation Breaks (2026)","url":"/09-limits.html"},{"@type":"ListItem","position":11,"name":"From Papers to Procurement (September 2026)","url":"/10-market.html"}]}]</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav aria-label="Sections"><ul><li><a class="active" aria-current="page" href="index.html">The Synthetic Simulation Stack</a></li><li><a href="agents.html">Agents &amp; API: MCP and A2A Endpoints</a></li><li><a href="01-reward.html">Stage 1 — The Reward Signal (2022)</a></li><li><a href="02-data.html">Stage 2 — The Training Data (2023)</a></li><li><a href="03-teacher.html">Stage 3 — The Teacher (2023)</a></li><li><a href="04-curriculum.html">Stage 4 — The Curriculum (2024)</a></li><li><a href="05-researcher.html">Stage 5 — The Researcher (2026)</a></li><li><a href="06-environment.html">Stage 6 — The Environment (2026)</a></li><li><a href="07-subject.html">Stage 7 — The Human Subject (2025)</a></li><li><a href="08-physical.html">Stage 8 — The Physical World (2026, in progress)</a></li><li><a href="09-limits.html">Where Simulation Breaks (2026)</a></li><li><a href="10-market.html">From Papers to Procurement (September 2026)</a></li></ul></nav></header>
+<main>
+<div>
+<h1>The Synthetic Simulation Stack</h1>
+<p>Human simulation, stage by stage. If you squint, what we used to call</p>
+<p>&quot;synthetic data&quot;, &quot;synthetic rubrics&quot;, &quot;AI researcher&quot;, and &quot;end-to-end RL</p>
+<p>environments&quot; is one trend: <strong>increasingly ambitious human simulation</strong>.</p>
+<p>The promise is dramatic gains in cost and speed; the fidelity penalty is not</p>
+<p>a universal constant and must be measured for each population and decision.</p>
+<p>Each stage below replaced one more human role in the training loop with a</p>
+<p>model. The remaining human roles narrow as the loop closes on itself.</p>
+<ul>
+<li><a href="01-reward.html">Stage 1 — The reward signal</a> — the judge goes synthetic (2022)</li>
+<li><a href="02-data.html">Stage 2 — The training data</a> — the corpus goes synthetic (2023)</li>
+<li><a href="03-teacher.html">Stage 3 — The teacher</a> — distillation from models (2023)</li>
+<li><a href="04-curriculum.html">Stage 4 — The curriculum</a> — models choose what to learn (2024)</li>
+<li><a href="05-researcher.html">Stage 5 — The researcher</a> — agents run experiments (2026)</li>
+<li><a href="06-environment.html">Stage 6 — The environment</a> — RL worlds get synthesized (2026)</li>
+<li><a href="07-subject.html">Stage 7 — The human subject</a> — simulated people, simulated panels (2025)</li>
+<li><a href="08-physical.html">Stage 8 — The physical world</a> — the part that can't be synthesized (2026, in progress)</li>
+<li><a href="09-limits.html">Where simulation breaks</a> — the 2026 skeptical correction (variance, tails, lived experience)</li>
+<li><a href="10-market.html">From papers to procurement</a> — NIH grand challenges, buyer's guides, vendor directories (Sept 2026)</li>
+</ul>
+<p>*Updated November 2026: CrossEnv connects executable environments into</p>
+<p>verifiable cross-environment tasks; new panel evidence compares behavioral</p>
+<p>histories with description-only personas; and the limits page now covers</p>
+<p>context-specific behavior, graded cognitive diversity, and why output-matching</p>
+<p>verifiers still need independent ground truth and human judgment. The</p>
+<p>playground retains its deterministic, offline-by-default Rust implementation.*</p>
+<p>This tracker ships with <strong>Simulacra</strong>, a Rust workspace that prototypes the</p>
+<p>pipeline: synthesized environments, synthesized binary verifiers with</p>
+<p>oracle/no-op/unsolved stress tests, heuristic agent personas behind an LLM</p>
+<p>provider trait, and a simulated-town playground demo.</p>
+<h2>FAQ</h2>
+<h3>What is synthetic human simulation?</h3>
+<p>The trend of replacing each human role in the AI training loop — judge,</p>
+<p>data labeler, teacher, curriculum designer, researcher, environment</p>
+<p>builder, and research subject — with a model. Synthetic data, synthetic</p>
+<p>rubrics, AI researchers, and end-to-end RL environments are all instances</p>
+<p>of the same idea. Vendors often promise large cost and speed advantages,</p>
+<p>but neither those gains nor the fidelity trade-off generalize without</p>
+<p>measurement against the target human population and task.</p>
+<h3>What are the stages of the synthetic simulation stack?</h3>
+<p>Eight stages, in the order they were automated: (1) the reward signal —</p>
+<p>RLHF reward models and LLM judges; (2) the training data — Phi-style</p>
+<p>synthetic corpora; (3) the teacher — model distillation; (4) the</p>
+<p>curriculum — self-instructing models; (5) the researcher — autonomous</p>
+<p>experiment loops like Karpathy's autoresearch; (6) the environment —</p>
+<p>synthesized RL worlds with synthesized verifiers; (7) the human subject —</p>
+<p>digital twins of real people for surveys and A/B tests; (8) the physical</p>
+<p>world — the one layer that resists full synthesis.</p>
+<h3>Where does synthetic simulation break?</h3>
+<p>Independent evaluations converge on one finding: simulated populations</p>
+<p>track average responses well but fail on variance, price sensitivity, and</p>
+<p>distribution tails, and they break on lived experience and emotional</p>
+<p>nuance. Simulation quality is a measured quantity — like the synthesized</p>
+<p>verifiers it depends on, a simulator must be stress-tested against ground</p>
+<p>truth before anyone acts on its output.</p>
+<h3>What is Simulacra?</h3>
+<p>Simulacra is an open-source Rust workspace that prototypes the pipeline:</p>
+<p>seeded environment synthesis, constraint-based binary verifier synthesis</p>
+<p>with oracle/no-op/unsolved stress tests, heuristic agent personas behind</p>
+<p>an LLM provider trait, a Synthesizer/Solver co-evolution loop, a</p>
+<p>gossip-based social layer, and distributional-fidelity experiments that</p>
+<p>check simulated populations against theory.</p>
+<h3>Does Simulacra expose machine-readable endpoints?</h3>
+<p>Yes. The same Rust server exposes the experiments as an MCP tool server at</p>
+<p><code>/mcp</code> (protocols 2025-06-18 and 2026-07-28; tools: run_town, run_variance,</p>
+<p>run_coevolution, run_gossip, list_stages, get_stage), as A2A 0.3 at <code>/a2a/</code></p>
+<p>and A2A 1.0 at <code>/a2a/v1</code>, and as plain JSON under <code>/api/</code>. Legacy and current</p>
+<p>agent cards remain available under <code>/.well-known/</code>. All endpoints are public,</p>
+<p>unauthenticated, and seeded, so every result is reproducible. See the</p>
+<p><a href="agents.html">Agents &amp; API</a> page.</p>
+</div>
+</main>
+<footer><p>Simulacra — a research tracker for synthetic human simulation. <a href="/app/">Try the playground</a>.</p></footer>
+</body>
+</html>

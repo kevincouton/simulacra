@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 6 — The Environment (2026) — Simulacra</title>
+<meta name="description" content="RL's scaling bottleneck moved from the model to the environment: you need thousands of executable, verifiable, professionally realistic task worlds, and humans can't hand-build them fast enough.">
+<link rel="canonical" href="/06-environment.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Simulacra">
+<meta property="og:title" content="Stage 6 — The Environment (2026) — Simulacra">
+<meta property="og:description" content="RL's scaling bottleneck moved from the model to the environment: you need thousands of executable, verifiable, professionally realistic task worlds, and humans can't hand-build them fast enough.">
+<meta property="og:url" content="/06-environment.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Stage 6 — The Environment (2026) — Simulacra">
+<meta name="twitter:description" content="RL's scaling bottleneck moved from the model to the environment: you need thousands of executable, verifiable, professionally realistic task worlds, and humans can't hand-build them fast enough.">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Stage 6 — The Environment (2026)","description":"RL's scaling bottleneck moved from the model to the environment: you need thousands of executable, verifiable, professionally realistic task worlds, and humans can't hand-build them fast enough.","url":"/06-environment.html","dateModified":"2026-10-08","author":{"@type":"Organization","name":"Simulacra","url":"/"},"isPartOf":{"@type":"WebSite","name":"Simulacra","url":"/"},"inLanguage":"en"}]</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav aria-label="Sections"><ul><li><a href="index.html">The Synthetic Simulation Stack</a></li><li><a href="agents.html">Agents &amp; API: MCP and A2A Endpoints</a></li><li><a href="01-reward.html">Stage 1 — The Reward Signal (2022)</a></li><li><a href="02-data.html">Stage 2 — The Training Data (2023)</a></li><li><a href="03-teacher.html">Stage 3 — The Teacher (2023)</a></li><li><a href="04-curriculum.html">Stage 4 — The Curriculum (2024)</a></li><li><a href="05-researcher.html">Stage 5 — The Researcher (2026)</a></li><li><a class="active" aria-current="page" href="06-environment.html">Stage 6 — The Environment (2026)</a></li><li><a href="07-subject.html">Stage 7 — The Human Subject (2025)</a></li><li><a href="08-physical.html">Stage 8 — The Physical World (2026, in progress)</a></li><li><a href="09-limits.html">Where Simulation Breaks (2026)</a></li><li><a href="10-market.html">From Papers to Procurement (September 2026)</a></li></ul></nav></header>
+<main>
+<article>
+<h1>Stage 6 — The Environment (2026)</h1>
+<p>RL's scaling bottleneck moved from the model to the environment: you need</p>
+<p>thousands of executable, verifiable, professionally realistic task worlds,</p>
+<p>and humans can't hand-build them fast enough.</p>
+<ul>
+<li><strong>Z.ai / GLM-5.3 pipelines</strong> — synthesize environments end to end:</li>
+</ul>
+<p>  research agents mine real work patterns and convert them into long-horizon</p>
+<p>  environments with hidden state; a judge agent attempts each task to</p>
+<p>  confirm it's solvable; verifiers are synthesized *without seeing the</p>
+<p>  reference solution*, then stress-tested with oracle, no-op, and</p>
+<p>  unsolved-state checks until their binary reward is reliable enough to</p>
+<p>  train on directly. The environment, judging, and verification stack is</p>
+<p>  synthetic all the way down.</p>
+<ul>
+<li><strong>Ornith-1.5</strong> — claimed end-to-end self-improvement: the model proposes</li>
+</ul>
+<p>  its own tasks and generates its own RL rollouts.</p>
+<p>By mid-2026 the GLM-5.3 recipe had been productized and open-sourced:</p>
+<ul>
+<li><strong>Agent World Model (AWM)</strong> (Snowflake, open source) — generates 1,000</li>
+</ul>
+<p>  SQL-backed executable environments for agentic RL with benchmark-winning</p>
+<p>  results; environment synthesis is now an arXiv subfield in its own right.</p>
+<ul>
+<li><strong>Harness-native training pipelines</strong> — five-stage synthesis (propose →</li>
+</ul>
+<p>  build → judge-agent solvability → verify → train) built on agent SDKs such</p>
+<p>  as Claude's, with a frontier model as the backbone of every module.</p>
+<ul>
+<li><strong>Verifier-in-the-loop</strong> — the LLM–verifier interface is now formal enough</li>
+</ul>
+<p>  to anchor a summer school (FoPSS 2026), covering generate–verify–retry</p>
+<p>  loops and binary-reward reliability.</p>
+<p>Late 2026 pushed the stage from &quot;synthesize a gym&quot; to &quot;co-evolve with the</p>
+<p>agent&quot;:</p>
+<ul>
+<li><strong>Agent–environment co-evolution</strong> — world models that co-train with the</li>
+</ul>
+<p>  policy (WebEvolver, DreamGym): the environment adapts to the agent while</p>
+<p>  the agent learns, instead of staying fixed.</p>
+<ul>
+<li><strong>General Agent</strong> (Prime Intellect) — synthetic task creation as a</li>
+</ul>
+<p>  two-player game: a Synthesizer agent invents tasks, a Solver attempts</p>
+<p>  them, and the game itself generates the curriculum.</p>
+<ul>
+<li><strong>A vendor market appears</strong> — directories of RL-environment vendors</li>
+</ul>
+<p>  (e.g. RL List, Oct 2026) and funded startups selling simulation sandboxes</p>
+<p>  for benchmarking and training agents before deployment. Environment</p>
+<p>  synthesis is a procurement category now, not just a paper topic.</p>
+<ul>
+<li><strong><a href="https://arxiv.org/abs/2611.22777">CrossEnv</a></strong> (November 17, 2026) —</li>
+</ul>
+<p>  entity-tool graphs connect separate environments into executable,</p>
+<p>  verifiable cross-environment tasks. Its curriculum progresses from</p>
+<p>  single-environment tool use to cross-domain coordination and user</p>
+<p>  interaction, making composition itself part of the training problem.</p>
+<p>The gym, the referee, and the scoreboard are all models now — the referee</p>
+<p>is getting its own theory, and the gym has started fighting back.</p>
+</article>
+</main>
+<footer><p>Simulacra — a research tracker for synthetic human simulation. <a href="/app/">Try the playground</a>.</p></footer>
+</body>
+</html>

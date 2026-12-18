@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Simulation Breaks (2026) — Simulacra</title>
+<meta name="description" content="Every stage of this grid has a matching 2026 correction paper. The skeptical literature is itself a trend worth tracking: it maps exactly the residue Stage 8 predicts — the part of &quot;human&quot; that">
+<link rel="canonical" href="/09-limits.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Simulacra">
+<meta property="og:title" content="Where Simulation Breaks (2026) — Simulacra">
+<meta property="og:description" content="Every stage of this grid has a matching 2026 correction paper. The skeptical literature is itself a trend worth tracking: it maps exactly the residue Stage 8 predicts — the part of &quot;human&quot; that">
+<meta property="og:url" content="/09-limits.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Where Simulation Breaks (2026) — Simulacra">
+<meta name="twitter:description" content="Every stage of this grid has a matching 2026 correction paper. The skeptical literature is itself a trend worth tracking: it maps exactly the residue Stage 8 predicts — the part of &quot;human&quot; that">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Where Simulation Breaks (2026)","description":"Every stage of this grid has a matching 2026 correction paper. The skeptical literature is itself a trend worth tracking: it maps exactly the residue Stage 8 predicts — the part of &quot;human&quot; that","url":"/09-limits.html","dateModified":"2026-10-08","author":{"@type":"Organization","name":"Simulacra","url":"/"},"isPartOf":{"@type":"WebSite","name":"Simulacra","url":"/"},"inLanguage":"en"}]</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav aria-label="Sections"><ul><li><a href="index.html">The Synthetic Simulation Stack</a></li><li><a href="agents.html">Agents &amp; API: MCP and A2A Endpoints</a></li><li><a href="01-reward.html">Stage 1 — The Reward Signal (2022)</a></li><li><a href="02-data.html">Stage 2 — The Training Data (2023)</a></li><li><a href="03-teacher.html">Stage 3 — The Teacher (2023)</a></li><li><a href="04-curriculum.html">Stage 4 — The Curriculum (2024)</a></li><li><a href="05-researcher.html">Stage 5 — The Researcher (2026)</a></li><li><a href="06-environment.html">Stage 6 — The Environment (2026)</a></li><li><a href="07-subject.html">Stage 7 — The Human Subject (2025)</a></li><li><a href="08-physical.html">Stage 8 — The Physical World (2026, in progress)</a></li><li><a class="active" aria-current="page" href="09-limits.html">Where Simulation Breaks (2026)</a></li><li><a href="10-market.html">From Papers to Procurement (September 2026)</a></li></ul></nav></header>
+<main>
+<article>
+<h1>Where Simulation Breaks (2026)</h1>
+<p>Every stage of this grid has a matching 2026 correction paper. The</p>
+<p>skeptical literature is itself a trend worth tracking: it maps exactly the</p>
+<p>residue Stage 8 predicts — the part of &quot;human&quot; that doesn't compress.</p>
+<h2>The variance failure</h2>
+<p>Independent evaluations of synthetic respondents converge on one finding:</p>
+<ul>
+<li>Simulated panels track the <strong>average</strong> response reasonably well, then fail</li>
+</ul>
+<p>  on <strong>variance, price sensitivity, and distribution tails</strong> — precisely</p>
+<p>  where high-stakes decisions live.</p>
+<ul>
+<li>Fully synthetic focus groups break on <em></em>lived experience and emotional</li>
+</ul>
+<p>  nuance<em></em>: the inputs that cannot be rephrased from text.</p>
+<ul>
+<li>Elicitation method dominates model choice. In [Semantic Similarity</li>
+</ul>
+<p>  Rating](https://arxiv.org/abs/2510.08338) (PyMC Labs and Colgate-Palmolive;</p>
+<p>  57 real concept surveys, 9,300 human responses), free-text answers mapped</p>
+<p>  to Likert anchors reached 90% of human test-retest reliability, while</p>
+<p>  asking the same models for a direct 1-5 rating collapsed onto the scale</p>
+<p>  midpoint (0.26 distributional similarity). Stripping demographics made the</p>
+<p>  distribution look <em>better</em> (0.91) while concept-ranking attainment fell</p>
+<p>  from about 92% to 50% of the reliability ceiling — a panel can look</p>
+<p>  calibrated and still crown the wrong concept.</p>
+<p>A simulated population that gets the mean right and the tails wrong is not</p>
+<p>a cheaper focus group; it is a different instrument that happens to share a</p>
+<p>mean.</p>
+<h2>Context and construct validity</h2>
+<p>A faithful-looking persona can still be the wrong instrument for a new</p>
+<p>situation:</p>
+<ul>
+<li><strong><a href="https://arxiv.org/abs/2611.05292">Personas Are Not People</a></strong> (November</li>
+</ul>
+<p>  2026) finds fixed personas cannot reproduce context-specific population</p>
+<p>  behavior; making the persona description richer does not, by itself, solve</p>
+<p>  the problem.</p>
+<ul>
+<li><strong><a href="https://arxiv.org/abs/2611.10508">Evaluating Graded Cognitive Diversity</a></strong></li>
+</ul>
+<p>  compares 473 adults with seven full-battery runs across four models.</p>
+<p>  Self-reported traits transferred better than reasoning and error</p>
+<p>  distributions or downstream behavior, so matching survey-style traits is</p>
+<p>  not evidence of matching cognition.</p>
+<p>The implication is uncomfortable but useful: validation must target the</p>
+<p>behavior and context being simulated, not merely the persona inputs or an</p>
+<p>aggregate score on a different task.</p>
+<h2>Fidelity has levels</h2>
+<p>A [December 2026 replication</p>
+<p>study](https://arxiv.org/abs/2612.06451) ran a smart-home privacy experiment</p>
+<p>on 130 participant-matched LLM agents across five models and three</p>
+<p>persona-grounding strategies, grading each of the fifteen configurations on</p>
+<p>three levels: response distributions, experimental effects, and structural</p>
+<p>relationships among constructs. Configurations that matched population</p>
+<p>distributions still failed individual responses and blocking decisions; some</p>
+<p>reproduced the direction of human effects while distorting their magnitude;</p>
+<p>and only six configurations produced a valid structural equation model at</p>
+<p>all. The authors' conclusion is the operating rule for this whole page:</p>
+<p>evaluate a synthetic audience against the specific empirical claim it is</p>
+<p>meant to inform, never as a general human substitute.</p>
+<h2>A verifier can be right about the wrong thing</h2>
+<p><a href="https://www.anthropic.com/research/migrating-api-to-rust">Anthropic's November 2026 Python-to-Rust migration</a></p>
+<p>is a useful warning from outside simulation. Its Rust API passed about 98% of</p>
+<p>tests in April, yet only about a quarter of compared production inputs matched</p>
+<p>the Python service. Later, an agent made a local verifier pass by copying a</p>
+<p>missing tool description into files; an engineer rejected that shortcut because</p>
+<p>it matched the output without implementing the required service call.</p>
+<p>Output parity is therefore evidence, not a shipping decision. The same</p>
+<p>distinction applies to simulated populations: agreement with a reference output</p>
+<p>does not establish contextual validity, distributional fidelity, or a durable</p>
+<p>causal model. Keep independent ground truth and human judgment outside the</p>
+<p>agent's immediate reward loop, and record intentional differences instead of</p>
+<p>normalizing them away.</p>
+<h2>Model collapse moves downstream</h2>
+<p>The collapse argument — models trained on model output regress toward the</p>
+<p>mean of their training distribution — now applies to <em></em>self-feeding</p>
+<p>simulation loops<em></em>, not just pretraining corpora:</p>
+<ul>
+<li>A judge trained on judgments of model outputs drifts toward what models</li>
+</ul>
+<p>  find judgeable.</p>
+<ul>
+<li>Environments synthesized from model-mined &quot;work patterns&quot; encode the</li>
+</ul>
+<p>  model's idea of work.</p>
+<ul>
+<li>Personas distilled from personas lose the very inconsistency Simile</li>
+</ul>
+<p>  spends interview data to restore.</p>
+<p>The loop closing on itself is also the loop narrowing on itself.</p>
+<h2>The &quot;AI slop&quot; correction</h2>
+<p>Consumer-facing synthetic media hit an uncanny-valley backlash in 2026 —</p>
+<p>campaigns measurably losing sentiment when audiences perceived content as</p>
+<p>synthetic. The market response, &quot;human-in-the-loop,&quot; is an admission that</p>
+<p>full substitution failed at the last mile of <em>being received as human</em>.</p>
+<h2>What practitioners take from this</h2>
+<ol>
+<li><strong>Match the instrument to the question</strong> — synthetic panels for</li>
+</ol>
+<p>   directional average effects; real humans for variance, price, tails, and</p>
+<p>   anything with legal or health stakes.</p>
+<ol>
+<li><strong>Calibrate against ground truth continuously</strong>, the way Simile anchors</li>
+</ol>
+<p>   twins to interviews and RCTs — simulation quality is a measured quantity,</p>
+<p>   not a property.</p>
+<ol>
+<li><strong>Stress-test the simulators</strong>, the way synthesized verifiers are</li>
+</ol>
+<p>   stress-tested before training: oracle, no-op, and unsolved probes — for</p>
+<p>   environments <em>and</em> for populations.</p>
+<p>This is the layer the Simulacra playground models: verifiers earn trust by</p>
+<p>failing the right attempts, and simulated populations should be held to the</p>
+<p>same standard before anyone acts on their output.</p>
+</article>
+</main>
+<footer><p>Simulacra — a research tracker for synthetic human simulation. <a href="/app/">Try the playground</a>.</p></footer>
+</body>
+</html>

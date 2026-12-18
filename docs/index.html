@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulacra — synthetic human simulation, replayed from a seed</title>
+<meta name="description" content="A Rust-first research project on synthetic human simulation: synthetic data, rubrics, AI researchers and RL environments as one thing — with seeded, offline-replayable experiments.">
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --border: #2d333b; --text: #e6edf3;
+    --dim: #9da7b3; --accent: #c9a7ff; --accent2: #58a6ff; --chip: #21262d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 10px; }
+  h1 { font-size: 34px; margin: 0 0 8px; letter-spacing: -0.5px; }
+  h1 .accent { color: var(--accent); }
+  .lede { font-size: 16.5px; color: var(--dim); max-width: 780px; margin: 0 0 22px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 34px; }
+  .btn { border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px;
+         font-size: 14px; background: var(--panel); color: var(--text); }
+  .btn.primary { border-color: var(--accent); background: #231a33; }
+  .btn:hover { text-decoration: none; border-color: var(--accent2); }
+  h2 { font-size: 19px; margin: 34px 0 4px; }
+  .sub { color: var(--dim); font-size: 13.5px; margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel);
+          border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border);
+           font-size: 13.5px; vertical-align: top; }
+  th { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .05em;
+       background: var(--chip); }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+  pre { background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+        padding: 14px 16px; overflow-x: auto; font-size: 13px; line-height: 1.7; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .note { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+          border-radius: 8px; padding: 12px 16px; color: var(--dim); font-size: 13.5px; margin: 16px 0; }
+  footer { padding: 30px 0 50px; color: var(--dim); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Simulacra<span class="accent">.</span></h1>
+  <p class="lede">A Rust-first project on <strong>synthetic human simulation</strong> — the observation that
+  synthetic data, synthetic rubrics, AI researchers, and end-to-end RL environments are one thing:
+  increasingly ambitious human simulation. The promise is dramatic gains in cost and speed; the
+  fidelity penalty is not a universal constant and must be measured for each population and decision.</p>
+  <div class="cta">
+    <a class="btn primary" href="./research/">Read the research tracker</a>
+    <a class="btn" href="https://simulation.lucanian.app">simulation.lucanian.app (live)</a>
+    <a class="btn" href="https://simulation.lucanian.app/app/">Playground UI</a>
+    <a class="btn" href="https://github.com/kevincouton/simulacra">GitHub</a>
+  </div>
+</header>
+
+<h2>The workspace</h2>
+<p class="sub">Everything runs offline and replays from a seed — the default build has no external dependencies and never touches the network.</p>
+<table>
+  <tr><th>Crate</th><th>What it does</th></tr>
+  <tr><td>simulacra-agents</td><td>Persona trait, heuristic-stub personas (shopper, explorer, oracle), gossip layer (<code>GossipBook</code> + <code>GossipingPersona</code>), and an <code>LlmProvider</code> seam — a feature-gated <code>llm</code> module adds a real OpenAI-compatible backend. Seeded, deterministic <code>Rng</code>.</td></tr>
+  <tr><td>simulacra-env</td><td>Environment synthesis (seed → town of shops with hidden stock, tunable <code>TownConfig</code>) and verifier synthesis — binary verifiers built from task constraints, never from a reference solution.</td></tr>
+  <tr><td>simulacra-engine</td><td>Simulation loop; the <code>VarianceExperiment</code> distributional-fidelity check; the <code>CoEvolution</code> Synthesizer/Solver game; hidden-location runs where gossip is the only way to learn where items are stocked.</td></tr>
+  <tr><td>simulacra-demo</td><td>Playground CLI: <code>town</code> (default), <code>variance</code>, <code>coevolution</code>, <code>gossip</code>.</td></tr>
+  <tr><td>simulacra-server</td><td>std-only HTTP server: JSON API (<code>/api/town</code>, <code>/api/variance</code>, <code>/api/coevolution</code>, <code>/api/gossip</code>) plus the built web UI.</td></tr>
+  <tr><td>simulacra-tracker</td><td>Static research-site generator over <code>content/</code> — the stages of the synthetic-simulation stack, limits, and market pages.</td></tr>
+</table>
+
+<h2>Quick start</h2>
+<pre>cargo test --workspace          # all tests
+cargo run -p simulacra-demo                 # town playground
+cargo run -p simulacra-demo -- variance     # distributional-fidelity experiment
+cargo run -p simulacra-demo -- coevolution  # Synthesizer/Solver game
+cargo run -p simulacra-demo -- gossip       # information-diffusion experiment
+cargo run -p simulacra-server               # serves UI + JSON API on :8787</pre>
+
+<div class="note">The optional <code>llm</code> feature (<code>SIMULACRA_LLM_API_KEY</code>, <code>SIMULACRA_LLM_ENDPOINT</code>,
+<code>SIMULACRA_LLM_MODEL</code>) enables real model calls; without it, everything replays deterministically from a seed.</div>
+
+<footer>
+  Research mirror under <code>research/</code> is generated by <code>simulacra-tracker</code> and published by
+  <code>tools/publish_pages.sh</code>. Rust workspace, see <code>RUST_STYLE.md</code>.
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 1 — The Reward Signal (2022) — Simulacra</title>
+<meta name="description" content="The first thing to go synthetic was, counterintuitively, the judge.">
+<link rel="canonical" href="/01-reward.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Simulacra">
+<meta property="og:title" content="Stage 1 — The Reward Signal (2022) — Simulacra">
+<meta property="og:description" content="The first thing to go synthetic was, counterintuitively, the judge.">
+<meta property="og:url" content="/01-reward.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Stage 1 — The Reward Signal (2022) — Simulacra">
+<meta name="twitter:description" content="The first thing to go synthetic was, counterintuitively, the judge.">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Stage 1 — The Reward Signal (2022)","description":"The first thing to go synthetic was, counterintuitively, the judge.","url":"/01-reward.html","dateModified":"2026-10-08","author":{"@type":"Organization","name":"Simulacra","url":"/"},"isPartOf":{"@type":"WebSite","name":"Simulacra","url":"/"},"inLanguage":"en"}]</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav aria-label="Sections"><ul><li><a href="index.html">The Synthetic Simulation Stack</a></li><li><a href="agents.html">Agents &amp; API: MCP and A2A Endpoints</a></li><li><a class="active" aria-current="page" href="01-reward.html">Stage 1 — The Reward Signal (2022)</a></li><li><a href="02-data.html">Stage 2 — The Training Data (2023)</a></li><li><a href="03-teacher.html">Stage 3 — The Teacher (2023)</a></li><li><a href="04-curriculum.html">Stage 4 — The Curriculum (2024)</a></li><li><a href="05-researcher.html">Stage 5 — The Researcher (2026)</a></li><li><a href="06-environment.html">Stage 6 — The Environment (2026)</a></li><li><a href="07-subject.html">Stage 7 — The Human Subject (2025)</a></li><li><a href="08-physical.html">Stage 8 — The Physical World (2026, in progress)</a></li><li><a href="09-limits.html">Where Simulation Breaks (2026)</a></li><li><a href="10-market.html">From Papers to Procurement (September 2026)</a></li></ul></nav></header>
+<main>
+<article>
+<h1>Stage 1 — The Reward Signal (2022)</h1>
+<p>The first thing to go synthetic was, counterintuitively, <strong>the judge</strong>.</p>
+<p>InstructGPT established the now-canonical trick: collect human preferences</p>
+<p>once, train a reward model, and let the policy optimize against the model</p>
+<p>rather than the humans. From the policy's point of view, the thing</p>
+<p>dispensing approval was already an LLM.</p>
+<ul>
+<li><strong>InstructGPT</strong> (OpenAI) — RLHF with a learned reward model replacing</li>
+</ul>
+<p>  per-step human judgment.</p>
+<ul>
+<li><strong>Constitutional AI / RLAIF</strong> (Anthropic) — the AI critiques itself against</li>
+</ul>
+<p>  a set of principles; AI feedback replaces human feedback.</p>
+<ul>
+<li><strong>Lee et al.</strong> — showed AI feedback matching human feedback at a fraction</li>
+</ul>
+<p>  of the cost.</p>
+<ul>
+<li><strong>LLM-as-judge</strong> — by the time MT-Bench and AlpacaEval made model judges</li>
+</ul>
+<p>  the default eval methodology, the entire approval apparatus (reward,</p>
+<p>  critique, evaluation) ran on models judging models.</p>
+<p>The pattern set here — *capture the human signal once, then simulate it</p>
+<p>forever* — is the template every later stage reuses.</p>
+</article>
+</main>
+<footer><p>Simulacra — a research tracker for synthetic human simulation. <a href="/app/">Try the playground</a>.</p></footer>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents &amp; API: MCP and A2A Endpoints — Simulacra</title>
+<meta name="description" content="Simulacra is not just a website: the same small Rust server that serves this tracker exposes every playground experiment to other machines — as an MCP tool server, as an A2A agent, and as plain JSON.">
+<link rel="canonical" href="/agents.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Simulacra">
+<meta property="og:title" content="Agents &amp; API: MCP and A2A Endpoints — Simulacra">
+<meta property="og:description" content="Simulacra is not just a website: the same small Rust server that serves this tracker exposes every playground experiment to other machines — as an MCP tool server, as an A2A agent, and as plain JSON.">
+<meta property="og:url" content="/agents.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Agents &amp; API: MCP and A2A Endpoints — Simulacra">
+<meta name="twitter:description" content="Simulacra is not just a website: the same small Rust server that serves this tracker exposes every playground experiment to other machines — as an MCP tool server, as an A2A agent, and as plain JSON.">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Agents &amp; API: MCP and A2A Endpoints","description":"Simulacra is not just a website: the same small Rust server that serves this tracker exposes every playground experiment to other machines — as an MCP tool server, as an A2A agent, and as plain JSON.","url":"/agents.html","dateModified":"2026-10-08","author":{"@type":"Organization","name":"Simulacra","url":"/"},"isPartOf":{"@type":"WebSite","name":"Simulacra","url":"/"},"inLanguage":"en"}]</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav aria-label="Sections"><ul><li><a href="index.html">The Synthetic Simulation Stack</a></li><li><a class="active" aria-current="page" href="agents.html">Agents &amp; API: MCP and A2A Endpoints</a></li><li><a href="01-reward.html">Stage 1 — The Reward Signal (2022)</a></li><li><a href="02-data.html">Stage 2 — The Training Data (2023)</a></li><li><a href="03-teacher.html">Stage 3 — The Teacher (2023)</a></li><li><a href="04-curriculum.html">Stage 4 — The Curriculum (2024)</a></li><li><a href="05-researcher.html">Stage 5 — The Researcher (2026)</a></li><li><a href="06-environment.html">Stage 6 — The Environment (2026)</a></li><li><a href="07-subject.html">Stage 7 — The Human Subject (2025)</a></li><li><a href="08-physical.html">Stage 8 — The Physical World (2026, in progress)</a></li><li><a href="09-limits.html">Where Simulation Breaks (2026)</a></li><li><a href="10-market.html">From Papers to Procurement (September 2026)</a></li></ul></nav></header>
+<main>
+<article>
+<h1>Agents &amp; API: MCP and A2A Endpoints</h1>
+<p>Simulacra is not just a website: the same small Rust server that serves</p>
+<p>this tracker exposes every playground experiment to other machines — as an</p>
+<p>MCP tool server, as an A2A agent, and as plain JSON. All endpoints are</p>
+<p>public, unauthenticated, rate-limited only by politeness, and seeded, so</p>
+<p>every result is reproducible.</p>
+<h2>MCP (Model Context Protocol)</h2>
+<p><code>POST /mcp</code> speaks JSON-RPC 2.0 over stateless streamable HTTP. Six tools</p>
+<p>are exposed: the four experiments — <code>run_town</code>, <code>run_variance</code>,</p>
+<p><code>run_coevolution</code>, <code>run_gossip</code>, each taking an optional integer <code>seed</code> —</p>
+<p>plus <code>list_stages</code> and <code>get_stage</code> for the research documents.</p>
+<p>Both the legacy <code>2025-06-18</code> handshake and the current <code>2026-07-28</code></p>
+<p>per-request metadata model are supported. Modern clients can call</p>
+<p><code>server/discover</code>; <code>tools/list</code> responses include public cache metadata.</p>
+<p>The modern transport requires <code>MCP-Protocol-Version</code> and <code>Mcp-Method</code> on</p>
+<p>every request, plus <code>Mcp-Name</code> for tool calls, and rejects header/body</p>
+<p>mismatches.</p>
+<ul>
+<li>Endpoint: <code>/mcp</code></li>
+<li>Legacy initialize: send <code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-06-18&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;you&quot;,&quot;version&quot;:&quot;0&quot;}}}</code></li>
+<li>Legacy list tools: send <code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;method&quot;:&quot;tools/list&quot;}</code></li>
+<li>Legacy curl: <code>curl -s /mcp -H 'content-type: application/json' -d '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:3,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;run_gossip&quot;,&quot;arguments&quot;:{&quot;seed&quot;:42}}}'</code></li>
+</ul>
+<p>A modern <code>tools/call</code> body places protocol metadata under <code>params._meta</code>:</p>
+<p><code></code>`json</p>
+<p>{</p>
+<p>  &quot;jsonrpc&quot;: &quot;2.0&quot;,</p>
+<p>  &quot;id&quot;: 3,</p>
+<p>  &quot;method&quot;: &quot;tools/call&quot;,</p>
+<p>  &quot;params&quot;: {</p>
+<p>    &quot;name&quot;: &quot;run_gossip&quot;,</p>
+<p>    &quot;arguments&quot;: {&quot;seed&quot;: 42},</p>
+<p>    &quot;_meta&quot;: {</p>
+<p>      &quot;io.modelcontextprotocol/protocolVersion&quot;: &quot;2026-07-28&quot;,</p>
+<p>      &quot;io.modelcontextprotocol/clientCapabilities&quot;: {},</p>
+<p>      &quot;io.modelcontextprotocol/clientInfo&quot;: {&quot;name&quot;: &quot;you&quot;, &quot;version&quot;: &quot;1&quot;}</p>
+<p>    }</p>
+<p>  }</p>
+<p>}</p>
+<p><code></code>`</p>
+<p>Send it with headers <code>MCP-Protocol-Version: 2026-07-28</code>,</p>
+<p><code>Mcp-Method: tools/call</code>, and <code>Mcp-Name: run_gossip</code>.</p>
+<h2>A2A (Agent2Agent)</h2>
+<p>The same experiments are also an A2A agent. Send a natural-language</p>
+<p><code>message/send</code> — &quot;run gossip seed 7&quot; — and it replies with a completed Task</p>
+<p>whose artifacts carry both a human-readable summary and the raw JSON result.</p>
+<p><code>tasks/get</code> retrieves a task by id; tasks persist across restarts in a</p>
+<p>bounded JSONL log. <code>SIMULACRA_A2A_MAX_TASKS</code> sets the maximum task count</p>
+<p>(default 1000), and <code>SIMULACRA_A2A_MAX_LOG_BYTES</code> sets the target log size</p>
+<p>(default 10 MiB). When either limit is exceeded, the newest tasks are</p>
+<p>retained in their original order through same-directory atomic compaction.</p>
+<p>Task IDs continue increasing after compaction and restart. At least the</p>
+<p>newest valid task is always retained, so the byte limit is a soft cap if</p>
+<p>that task alone is larger. A failed compaction leaves the original log and</p>
+<p>all in-memory tasks intact.</p>
+<p>A2A 0.3 remains available at <code>/a2a/</code> with its original card and task shape.</p>
+<p>A2A 1.0 is served in parallel at <code>/a2a/v1</code>; send <code>A2A-Version: 1.0</code> and use</p>
+<p><code>SendMessage</code>/<code>GetTask</code> (the legacy method names remain accepted), uppercase</p>
+<p>roles and task states, MIME media modes, and wrapper-only text or data parts.</p>
+<p><code>SendMessage</code> returns the standard <code>result.task</code> envelope; <code>GetTask</code> returns</p>
+<p>a task directly. The server converts persisted legacy tasks at the boundary,</p>
+<p>so either protocol version can retrieve them.</p>
+<ul>
+<li>Legacy agent card: <code>/.well-known/agent.json</code></li>
+<li>A2A 1.0 agent card: <code>/.well-known/agent-card.json</code></li>
+<li>Legacy endpoint: <code>/a2a/</code></li>
+<li>A2A 1.0 endpoint: <code>/a2a/v1</code></li>
+<li>Legacy curl: <code>curl -s /a2a/ -H 'content-type: application/json' -d '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;message/send&quot;,&quot;params&quot;:{&quot;message&quot;:{&quot;role&quot;:&quot;user&quot;,&quot;parts&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;run variance seed 42&quot;}]}}}'</code></li>
+<li>A2A 1.0 curl: <code>curl -s /a2a/v1 -H 'content-type: application/json' -H 'A2A-Version: 1.0' -d '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;SendMessage&quot;,&quot;params&quot;:{&quot;message&quot;:{&quot;role&quot;:&quot;ROLE_USER&quot;,&quot;messageId&quot;:&quot;request-1&quot;,&quot;parts&quot;:[{&quot;text&quot;:&quot;run variance seed 42&quot;}]}}}'</code></li>
+</ul>
+<h2>Plain JSON API</h2>
+<p>For anything that does not speak agent protocols:</p>
+<ul>
+<li><code>/api/town?seed=42</code> — one town run with the demo persona cast</li>
+<li><code>/api/variance?seed=42</code> — the distributional-fidelity experiment</li>
+<li><code>/api/coevolution?seed=42</code> — Synthesizer/Solver co-evolution rounds</li>
+<li><code>/api/gossip?seed=42</code> — hidden-location runs with and without gossip</li>
+</ul>
+<h2>Playground UI</h2>
+<p>Humans can drive the same four experiments in the browser:</p>
+<p><a href="https://simulation.lucanian.app/app/">simulation.lucanian.app/app/</a></p>
+<h2>Source</h2>
+<p>The server is std-only Rust with a hand-rolled JSON layer — no</p>
+<p>dependencies. <code>crates/server/src/mcp.rs</code> and <code>crates/server/src/a2a.rs</code> in</p>
+<p>the <a href="https://github.com/kevincouton/simulacra">GitHub repository</a> are the</p>
+<p>whole implementation.</p>
+</article>
+</main>
+<footer><p>Simulacra — a research tracker for synthetic human simulation. <a href="/app/">Try the playground</a>.</p></footer>
+</body>
+</html>
